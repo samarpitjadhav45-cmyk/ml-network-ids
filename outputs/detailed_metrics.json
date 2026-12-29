@@ -1,0 +1,110 @@
+{
+  "Random Forest": {
+    "train_time_sec": 8.36,
+    "val": {
+      "accuracy": 0.9987,
+      "precision": 0.9993,
+      "recall": 0.9979,
+      "f1": 0.9986,
+      "roc_auc": 1.0,
+      "fpr": 0.0006,
+      "tn": 13461,
+      "fp": 8,
+      "fn": 25,
+      "tp": 11701
+    },
+    "test": {
+      "accuracy": 0.761,
+      "precision": 0.9663,
+      "recall": 0.6011,
+      "f1": 0.7412,
+      "roc_auc": 0.955,
+      "fpr": 0.0277,
+      "tn": 9442,
+      "fp": 269,
+      "fn": 5119,
+      "tp": 7714
+    }
+  },
+  "SVM": {
+    "train_time_sec": 2.02,
+    "val": {
+      "accuracy": 0.9692,
+      "precision": 0.9763,
+      "recall": 0.957,
+      "f1": 0.9666,
+      "roc_auc": 0.9939,
+      "fpr": 0.0202,
+      "tn": 13197,
+      "fp": 272,
+      "fn": 504,
+      "tp": 11222
+    },
+    "test": {
+      "accuracy": 0.7116,
+      "precision": 0.9036,
+      "recall": 0.5522,
+      "f1": 0.6855,
+      "roc_auc": 0.8627,
+      "fpr": 0.0778,
+      "tn": 8955,
+      "fp": 756,
+      "fn": 5746,
+      "tp": 7087
+    }
+  },
+  "Neural Network": {
+    "train_time_sec": 19.92,
+    "val": {
+      "accuracy": 0.9937,
+      "precision": 0.9939,
+      "recall": 0.9926,
+      "f1": 0.9933,
+      "roc_auc": 0.9998,
+      "fpr": 0.0053,
+      "tn": 13398,
+      "fp": 71,
+      "fn": 87,
+      "tp": 11639
+    },
+    "test": {
+      "accuracy": 0.767,
+      "precision": 0.955,
+      "recall": 0.62,
+      "f1": 0.7518,
+      "roc_auc": 0.9342,
+      "fpr": 0.0386,
+      "tn": 9336,
+      "fp": 375,
+      "fn": 4877,
+      "tp": 7956
+    }
+  },
+  "XGBoost": {
+    "train_time_sec": 9.17,
+    "val": {
+      "accuracy": 0.9989,
+      "precision": 0.999,
+      "recall": 0.9986,
+      "f1": 0.9988,
+      "roc_auc": 1.0,
+      "fpr": 0.0009,
+      "tn": 13457,
+      "fp": 12,
+      "fn": 16,
+      "tp": 11710
+    },
+    "test": {
+      "accuracy": 0.7794,
+      "precision": 0.9682,
+      "recall": 0.6333,
+      "f1": 0.7657,
+      "roc_auc": 0.9647,
+      "fpr": 0.0275,
+      "tn": 9444,
+      "fp": 267,
+      "fn": 4706,
+      "tp": 8127
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "best_model_name": "XGBoost",
+  "best_model_file": "xgboost.joblib",
+  "test_metrics": {
+    "accuracy": 0.7794,
+    "precision": 0.9682,
+    "recall": 0.6333,
+    "f1": 0.7657,
+    "roc_auc": 0.9647,
+    "fpr": 0.0275,
+    "tn": 9444,
+    "fp": 267,
+    "fn": 4706,
+    "tp": 8127
+  },
+  "val_metrics": {
+    "accuracy": 0.9989,
+    "precision": 0.999,
+    "recall": 0.9986,
+    "f1": 0.9988,
+    "roc_auc": 1.0,
+    "fpr": 0.0009,
+    "tn": 13457,
+    "fp": 12,
+    "fn": 16,
+    "tp": 11710
+  },
+  "top_k_features": 30
+}

@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+models/*.pkl
+models/*.keras
+models/*.joblib
+models/*.npz
+data/*.txt
+data/*.csv
+outputs/ML_IDS_Project_Report.pdf
+outputs/frontend_preview_*.png
+outputs/*.csv
+.DS_Store
