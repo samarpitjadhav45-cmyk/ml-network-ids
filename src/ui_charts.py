@@ -83,6 +83,7 @@ def bar_attack_categories(alerts_df: pd.DataFrame) -> go.Figure:
     """Horizontal bar chart of flagged alerts by predicted attack category."""
     col = "predicted_category" if "predicted_category" in alerts_df.columns else "actual_category"
     counts = alerts_df[col].value_counts().sort_values(ascending=True)
+    max_val = int(counts.max()) if len(counts) else 1
 
     fig = go.Figure(
         go.Bar(
@@ -92,13 +93,14 @@ def bar_attack_categories(alerts_df: pd.DataFrame) -> go.Figure:
             marker=dict(color=ACCENT_TEAL, line=dict(width=0)),
             text=counts.values,
             textposition="outside",
+            cliponaxis=False,
             textfont=dict(color=TEXT_COLOR, size=11),
             hovertemplate="<b>%{y}</b><br>Alerts: %{x:,}<extra></extra>",
         )
     )
     fig = _apply_soc_layout(fig, "Alerts by attack category", height=300)
-    fig.update_layout(showlegend=False)
-    fig.update_xaxes(title_text="Alert count", title_font=dict(size=11, color=MUTED_TEXT))
+    fig.update_layout(showlegend=False, margin=dict(l=14, r=42, t=42, b=34))
+    fig.update_xaxes(range=[0, max_val * 1.24], title_text="Alert count", title_font=dict(size=11, color=MUTED_TEXT))
     return fig
 
 
@@ -130,6 +132,7 @@ def bar_top_services_protocols(alerts_df: pd.DataFrame, top_n: int = 8) -> go.Fi
     """Horizontal bar chart of the most frequently targeted service / protocol pairs."""
     pairs = alerts_df["service"].astype(str) + " (" + alerts_df["protocol_type"].astype(str).str.upper() + ")"
     counts = pairs.value_counts().head(top_n).sort_values(ascending=True)
+    max_val = int(counts.max()) if len(counts) else 1
 
     fig = go.Figure(
         go.Bar(
@@ -139,13 +142,14 @@ def bar_top_services_protocols(alerts_df: pd.DataFrame, top_n: int = 8) -> go.Fi
             marker=dict(color=ACCENT_BLUE, line=dict(width=0)),
             text=counts.values,
             textposition="outside",
+            cliponaxis=False,
             textfont=dict(color=TEXT_COLOR, size=11),
             hovertemplate="<b>%{y}</b><br>Alerts: %{x:,}<extra></extra>",
         )
     )
     fig = _apply_soc_layout(fig, f"Top {len(counts)} targeted services & protocols", height=300)
-    fig.update_layout(showlegend=False)
-    fig.update_xaxes(title_text="Alert count", title_font=dict(size=11, color=MUTED_TEXT))
+    fig.update_layout(showlegend=False, margin=dict(l=14, r=42, t=42, b=34))
+    fig.update_xaxes(range=[0, max_val * 1.24], title_text="Alert count", title_font=dict(size=11, color=MUTED_TEXT))
     return fig
 
 
@@ -174,9 +178,13 @@ def bar_model_comparison(res_df: pd.DataFrame) -> go.Figure:
                 hovertemplate=f"<b>%{{x}}</b><br>{label}: %{{y:.2f}}%<extra></extra>",
             )
         )
-    fig = _apply_soc_layout(fig, "Model comparison on KDDTest+ (threshold 0.50)", height=360)
-    fig.update_layout(barmode="group")
-    fig.update_yaxes(range=[0, 112], title_text="Score (%)", title_font=dict(size=11, color=MUTED_TEXT))
+    fig = _apply_soc_layout(fig, "Model comparison (KDDTest+, 0.50)", height=380)
+    fig.update_layout(
+        barmode="group",
+        margin=dict(l=14, r=14, t=44, b=78),
+        legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5),
+    )
+    fig.update_yaxes(range=[0, 114], title_text="Score (%)", title_font=dict(size=11, color=MUTED_TEXT))
     return fig
 
 
@@ -202,8 +210,8 @@ def heatmap_confusion_matrix(best_info: dict) -> go.Figure:
     )
     fig = _apply_soc_layout(
         fig,
-        f"Confusion matrix — {best_info['best_model_name']} (threshold 0.50)",
-        height=360,
+        f"Confusion matrix — {best_info['best_model_name']} (0.50)",
+        height=380,
     )
     fig.update_yaxes(autorange="reversed")
     fig.update_layout(margin=dict(l=20, r=20, t=42, b=30))

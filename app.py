@@ -287,14 +287,14 @@ def render_sidebar(anomaly_available: bool) -> dict:
 def render_kpi_cards(total: int, normals: int, threats: int, rate: float) -> None:
     cols = st.columns(4)
     cards = [
-        ("Total flows scanned", f"{total:,}", "Active batch"),
+        ("Total flows", f"{total:,}", "Active batch"),
         ("Normal flows", f"{normals:,}", f"{(normals / total * 100) if total else 0:.1f}% of batch"),
-        ("Threats detected", f"{threats:,}", "Flagged as ATTACK"),
-        ("Alert rate", f"{rate:.1f}%", "Threats / total flows"),
+        ("Threats", f"{threats:,}", "Flagged ATTACK"),
+        ("Alert rate", f"{rate:.1f}%", "Threats / total"),
     ]
     for col, (label, value, note) in zip(cols, cards):
         with col:
-            with st.container(border=True):
+            with st.container(border=True, height="stretch"):
                 st.metric(label=label, value=value, delta=None, help=note)
                 st.caption(note)
 
@@ -360,16 +360,16 @@ def render_alerts_log(
     cat_col = "predicted_category" if "predicted_category" in sorted_alerts.columns else None
 
     with f1:
-        sel_sev = st.multiselect("Severity", options=sev_options, default=sev_options, placeholder="All severities")
+        sel_sev = st.multiselect("Severity", options=sev_options, default=sev_options, placeholder="None selected")
     with f2:
         if cat_col:
             cat_options = sorted(sorted_alerts[cat_col].dropna().astype(str).unique().tolist())
-            sel_cat = st.multiselect("Attack category", options=cat_options, default=cat_options, placeholder="All categories")
+            sel_cat = st.multiselect("Attack category", options=cat_options, default=cat_options, placeholder="None selected")
         else:
             sel_cat = []
     with f3:
         proto_options = sorted(sorted_alerts["protocol_type"].dropna().astype(str).unique().tolist())
-        sel_proto = st.multiselect("Protocol", options=proto_options, default=proto_options, placeholder="All protocols")
+        sel_proto = st.multiselect("Protocol", options=proto_options, default=proto_options, placeholder="None selected")
     with f4:
         svc_options = sorted(sorted_alerts["service"].dropna().astype(str).unique().tolist())
         sel_svc = st.multiselect("Service", options=svc_options, default=[], placeholder="All services")
