@@ -1,19 +1,9 @@
-# Core ML & Data Stack (from Slide 7)
+# Dashboard only. Training needs requirements-train.txt.
+# scikit-learn and xgboost are pinned to match the saved models.
 pandas>=2.2.0
 numpy>=1.26.0,<2.3.0
-scikit-learn>=1.5.0
-xgboost>=2.1.0
-tensorflow>=2.16.0
-
-# Visualization & Notebooks
-matplotlib>=3.9.0
-seaborn>=0.13.0
-plotly>=5.22.0
-jupyter>=1.0.0
-
-# Model persistence & Demo Dashboard (Slide 6 Alert Layer)
+scikit-learn==1.10.0
+xgboost==3.5.0
 joblib>=1.4.0
 streamlit>=1.36.0
-
-# Tests
-pytest>=8.0.0
+plotly>=5.22.0

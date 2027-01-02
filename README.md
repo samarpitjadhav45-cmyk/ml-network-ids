@@ -50,7 +50,7 @@ cd ml-network-ids
 # Create a virtual environment and install lightweight app dependencies
 python -m venv venv
 venv\Scripts\activate          # Linux/macOS: source venv/bin/activate
-pip install -r requirements-app.txt pytest
+pip install -r requirements.txt pytest
 
 # Verify tests & launch the SOC dashboard
 python -m pytest tests -v
@@ -61,7 +61,7 @@ streamlit run app.py
 
 1. Open [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
 2. Select **`samarpitjadhav45-cmyk/ml-network-ids`**, branch **`main`**, main file **`app.py`**.
-3. Streamlit installs **`requirements.txt`** by default — point it to **`requirements-app.txt`** (or copy its contents into a separate deploy branch) so the app builds quickly **without TensorFlow or Jupyter**.
+3. Under **Advanced settings**, choose **Python 3.12**, then deploy. It installs the lightweight `requirements.txt`.
 
 ---
 
@@ -70,7 +70,7 @@ streamlit run app.py
 To download the full `KDDTrain+.txt` dataset and retrain all 4 supervised models, the 5-class classifier, and the Isolation Forest from scratch:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-train.txt
 
 python -m src.check_dataset      # Verify dependencies and dataset files
 python -m src.download_dataset   # Download KDDTrain+.txt & KDDTest+.txt
@@ -178,15 +178,15 @@ ml-network-ids/
 │   └── validate.py               # CSV/TXT schema & numeric validation
 ├── tests/                        # 19 automated pytest checks
 ├── app.py                        # Streamlit SOC dashboard
-├── requirements-app.txt          # Lightweight app & CI dependencies (no TensorFlow)
-└── requirements.txt              # Full training environment dependencies
+├── requirements.txt              # Dashboard and CI dependencies (no TensorFlow)
+└── requirements-train.txt        # Full training dependencies
 ```
 
 ---
 
 ## Limitations
 
-- **Unseen & rare attacks:** Even with threshold `0.05` + Isolation Forest, ~`26%` of test attacks and ~`42%` of unseen attack types are still missed. **R2L** and **U2R** recall remain very low due to extreme class imbalance in `KDDTrain+`.
+- **Unseen & rare attacks:** Even with threshold `0.05` + Isolation Forest, ~`26%` of test attacks and ~`42%` of attack records from unseen types are still missed. **R2L** and **U2R** recall remain very low due to extreme class imbalance in `KDDTrain+`.
 - **False alarms vs. rules:** XGBoost catches more attacks than the simple illustrative rules, at the cost of more false alarms (`2.75%–3.28%` vs. `1.01%`).
 - **Validation vs. test shift:** At threshold `0.05`, false alarms were `0.39%` on validation vs. `3.28%` on `KDDTest+` because the test set contains harder, unfamiliar traffic.
 - **Dataset & scope:** NSL-KDD is an older benchmark dataset, and the dashboard scores uploaded or sampled CSV files rather than live packet captures. The hand-written rules are a simple illustration, not a production IDS.
