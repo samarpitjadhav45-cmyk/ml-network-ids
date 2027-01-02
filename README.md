@@ -4,6 +4,7 @@
 
 An end-to-end **network intrusion detection pipeline** and **interactive SOC triage dashboard** built on **NSL-KDD**, combining **XGBoost**, an unsupervised **Isolation Forest** anomaly detector, per-alert feature explanations, **MITRE ATT&CK** tactic tagging, and automated tests.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://ml-network-ids-dm2drlav3fhnryng7hi2z6.streamlit.app)
 [![Tests](https://github.com/samarpitjadhav45-cmyk/ml-network-ids/actions/workflows/tests.yml/badge.svg)](https://github.com/samarpitjadhav45-cmyk/ml-network-ids/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-3.5-006600?logo=xgboost&logoColor=white)
