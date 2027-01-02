@@ -1,15 +1,30 @@
+# Environments & caches
 venv/
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .pytest_cache/
-models/*.pkl
-models/*.keras
-models/*.joblib
-models/*.npz
-data/*.txt
-data/*.csv
-outputs/ML_IDS_Project_Report.pdf
-outputs/frontend_preview_*.png
-outputs/*.csv
 .DS_Store
+
+# Large training artifacts (regenerate via src.download_dataset / src.preprocess / src.train_models)
+data/KDDTrain+.txt
+data/*.csv
+models/random_forest.joblib
+models/svm.joblib
+models/neural_network.keras
+models/nsl_kdd_processed.npz
+models/roc_data.npz
+models/*.pkl
+
+# Keep the lightweight app models, test sample & result CSVs tracked so a fresh clone works out of the box:
+#   - data/KDDTest+.txt (3.4 MB)
+#   - models/preprocessor.joblib, xgboost.joblib, xgboost_multiclass.joblib, isolation_forest.joblib (~4.3 MB total)
+#   - outputs/*.csv (~3 KB total)
+
+# Local study/report files excluded from public repo
+outputs/ML_IDS_Project_Report.pdf
+outputs/ML_IDS_Master_Study_Guide.pdf
+outputs/frontend_preview_*.png
+src/generate_project_pdf.py
+src/generate_study_guide_pdf.py

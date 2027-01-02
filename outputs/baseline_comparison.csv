@@ -1,0 +1,4 @@
+method,recall_percent,precision_percent,false_alarm_percent,missed,false_alarms
+Hand-written rules,56.71,98.67,1.01,5556,98
+XGBoost (threshold 0.50),63.33,96.82,2.75,4706,267
+XGBoost (threshold 0.05),71.82,96.65,3.28,3616,319

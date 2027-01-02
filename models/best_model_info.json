@@ -1,6 +1,7 @@
 {
   "best_model_name": "XGBoost",
   "best_model_file": "xgboost.joblib",
+  "selected_on": "validation_f1",
   "test_metrics": {
     "accuracy": 0.7794,
     "precision": 0.9682,

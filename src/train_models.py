@@ -267,13 +267,15 @@ def train_and_evaluate() -> None:
     results.append({"model": "XGBoost", **xgb_test_m, "val_accuracy": xgb_val_m["accuracy"], "train_time_sec": round(xgb_time, 2)})
     print(f"  Test Acc: {xgb_test_m['accuracy']*100:.2f}% | Prec: {xgb_test_m['precision']*100:.2f}% | Rec: {xgb_test_m['recall']*100:.2f}% | F1: {xgb_test_m['f1']*100:.2f}% ({xgb_time:.1f}s)")
 
-    # Save binary benchmark results
-    results_df = pd.DataFrame(results).sort_values("f1", ascending=False).reset_index(drop=True)
+    # Save binary benchmark results (add val_f1 so model selection uses validation data only)
+    for row in results:
+        row["val_f1"] = detailed[row["model"]]["val"]["f1"]
+    results_df = pd.DataFrame(results).sort_values("val_f1", ascending=False).reset_index(drop=True)
     results_df.to_csv(RESULTS_CSV_PATH, index=False)
     DETAILED_METRICS_PATH.write_text(json.dumps(detailed, indent=2), encoding="utf-8")
     np.savez_compressed(ROC_DATA_PATH, **roc_arrays)
 
-    # Identify best model (by F1 on untouched KDDTest+ benchmark)
+    # Identify best model using VALIDATION F1 only (KDDTest+ stays strictly for final reporting)
     best_name = results_df.iloc[0]["model"]
     best_file_map = {
         "Random Forest": "random_forest.joblib",
@@ -284,6 +286,7 @@ def train_and_evaluate() -> None:
     best_info = {
         "best_model_name": best_name,
         "best_model_file": best_file_map[best_name],
+        "selected_on": "validation_f1",
         "test_metrics": detailed[best_name]["test"],
         "val_metrics": detailed[best_name]["val"],
         "top_k_features": TOP_K_FEATURES,

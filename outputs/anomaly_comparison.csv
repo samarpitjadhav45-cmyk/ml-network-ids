@@ -1,0 +1,4 @@
+method,recall_percent,unseen_recall_percent,false_alarm_percent
+XGBoost only,71.82,52.0,3.28
+Isolation Forest only,59.11,40.29,1.97
+Either one,73.69,58.27,3.4
